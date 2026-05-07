@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Landing page uses light theme */
+  body.landing-mode {
+    background: #F2E8E0;
+    color: #1A1A1A;
+  }
+
+  /* Terminal uses dark theme */
+  body.terminal-mode {
+    background: #121212;
+    color: #E2E8F0;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d1c5bc transparent;
+  }
+  *::-webkit-scrollbar { width: 4px; height: 4px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background-color: #d1c5bc; border-radius: 2px; }
+  body.terminal-mode *::-webkit-scrollbar-thumb { background-color: #2A2A2A; }
+}
+
+/* ── Display font util ─────────────────────────────────── */
+.font-display {
+  font-family: 'Bungee', sans-serif;
+}
+.font-terminal {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Terminal flash animations ─────────────────────────── */
+@layer utilities {
+  .flash-green { animation: flashGreen 300ms ease-out forwards; }
+  .flash-red   { animation: flashRed   300ms ease-out forwards; }
+  .glow-orange { animation: glowOrange 1.6s ease-in-out infinite; }
+  .glow-green  { animation: glowGreen  2s   ease-in-out infinite; }
+  .float-card  { animation: floatCard  4s   ease-in-out infinite; }
+  .float-fox   { animation: floatFox   3.5s ease-in-out infinite; }
+  .slide-up    { animation: slideUp    0.7s cubic-bezier(0.22,1,0.36,1) both; }
+  .slide-up-delay-1 { animation: slideUp 0.7s 0.15s cubic-bezier(0.22,1,0.36,1) both; }
+  .slide-up-delay-2 { animation: slideUp 0.7s 0.30s cubic-bezier(0.22,1,0.36,1) both; }
+  .slide-up-delay-3 { animation: slideUp 0.7s 0.45s cubic-bezier(0.22,1,0.36,1) both; }
+  .fade-in      { animation: fadeIn 0.6s ease both; }
+  .fade-in-slow { animation: fadeIn 1.2s 0.3s ease both; }
+}
+
+@keyframes flashGreen {
+  0%   { background-color: rgba(0, 208, 132, 0.4); }
+  100% { background-color: transparent; }
+}
+@keyframes flashRed {
+  0%   { background-color: rgba(255, 71, 87, 0.4); }
+  100% { background-color: transparent; }
+}
+@keyframes glowOrange {
+  0%, 100% { box-shadow: 0 0 4px 1px rgba(246,133,27,.6); }
+  50%       { box-shadow: 0 0 10px 3px rgba(246,133,27,.9); }
+}
+@keyframes glowGreen {
+  0%, 100% { box-shadow: 0 0 4px 1px rgba(52,211,153,.6); }
+  50%       { box-shadow: 0 0 10px 3px rgba(52,211,153,.9); }
+}
+@keyframes floatCard {
+  0%, 100% { transform: rotate(-6deg) translateY(0px); }
+  50%       { transform: rotate(-6deg) translateY(-18px); }
+}
+@keyframes floatFox {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(60px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes foxEarsIn {
+  from { transform: translateY(120px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.fox-ears-in {
+  animation: foxEarsIn 1s 0.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* nav scroll shadow */
+.nav-scrolled {
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+  background: rgba(255,255,255,0.97) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Scroll dot indicator */
+.scroll-dot {
+  transition: all 0.3s ease;
+}
+.scroll-dot.active {
+  background: #1A1A1A !important;
+  transform: scale(1.4);
+}

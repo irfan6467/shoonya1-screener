@@ -1,0 +1,23 @@
+# ── Core data & analysis ──────────────────────────────────────────────────
+numpy>=1.24.0
+pandas>=2.0.0
+pandas-ta>=0.3.14b
+
+# ── Shoonya / Finvasia API ─────────────────────────────────────────────────
+NorenRestApiPy
+websocket-client>=1.7.0
+
+# ── Authentication & credentials ──────────────────────────────────────────
+pyotp>=2.9.0
+python-dotenv>=1.0.0
+
+# ── HTTP ──────────────────────────────────────────────────────────────────
+requests>=2.31.0
+
+# ── Dashboard ─────────────────────────────────────────────────────────────
+streamlit>=1.35.0
+plotly>=5.0.0
+
+# ── Existing utilities kept for the pages/ sub-apps ───────────────────────
+yfinance>=0.2.0
+
